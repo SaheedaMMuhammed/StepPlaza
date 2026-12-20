@@ -7,6 +7,14 @@ that levels up, a daily Top Walker and a weekly champion.
 Built with Unity 6000.3.11f1 (URP), Netcode for GameObjects 2.14.0, Unity Transport 2.7.5, Multiplayer Services 2.6.0 (Lobby + Relay),
 the Input System and UI Toolkit.
 
+## Demo video
+
+I recorded the demo on one laptop with one keyboard, so only one player moves at a time. The two windows
+are separate clients in the same online room: while one player walks, the other window shows it live, and
+each player walks up to the other so the position sync is visible on both screens. Midway one player leaves
+(shown as offline on the other screen) and rejoins. F9, the demo time skip (see below), is used to show the
+daily Top Walker and the weekly champion without waiting for midnight.
+
 ## Setup
 
 ### Running the build (no Unity needed)
@@ -224,7 +232,7 @@ Everything is generated rather than hand-placed:
 
 ## Testing
 
-79 EditMode tests (Window > General > Test Runner > EditMode > Run All). They cover step counting (including
+The game rules have EditMode unit tests (Window > General > Test Runner > EditMode > Run All). They cover step counting (including
 speed hack and jitter cases), roster join / leave / rejoin, colours, leaderboard order, launch options,
 streaks, badges, team levels, week keys, points from steps and coins, the Top Walker / Weekly Champion picks, the Monday points reset,
 room names and passwords, telling a room name from an IP, and saving / loading.
