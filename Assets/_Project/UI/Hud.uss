@@ -1,0 +1,576 @@
+/* ---------- Layout ---------- */
+.screen {
+    flex-grow: 1;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.nameplates,
+.hud,
+.menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.panel {
+    background-color: rgba(18, 24, 38, 0.78);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: rgb(235, 240, 250);
+}
+
+/* title on the left, small Hide / ? button on the right */
+.panel-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mini-button {
+    margin: 0 0 0 6px;
+    padding: 0 8px;
+    height: 20px;
+    min-width: 24px;
+    border-radius: 6px;
+    border-width: 0;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(220, 226, 240);
+    background-color: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+.mini-button:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Left column (banner, team goal, feed) ---------- */
+.top-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 320px;
+    max-width: 46%;
+    align-items: flex-start;
+}
+
+.panel-title {
+    -unity-font-style: bold;
+    font-size: 13px;
+    flex-shrink: 1;
+    letter-spacing: 2px;
+    color: rgb(255, 214, 102);
+}
+
+.panel-sub {
+    font-size: 11px;
+    color: rgb(160, 172, 196);
+    margin-bottom: 4px;
+}
+
+.hint {
+    font-size: 12px;
+    color: rgb(170, 182, 205);
+    white-space: normal;
+}
+
+.hint--sim {
+    color: rgb(255, 170, 90);
+}
+
+/* ---------- Banner ---------- */
+.banner {
+    flex-direction: row;
+    align-items: center;
+    max-width: 100%;
+    background-color: rgba(18, 24, 38, 0.78);
+    border-radius: 16px;
+    padding: 3px 5px 3px 10px;
+}
+
+.banner-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: rgb(92, 214, 120);
+    margin-right: 8px;
+}
+
+.banner--warning {
+    background-color: rgba(150, 90, 20, 0.92);
+}
+
+.banner--warning .banner-dot {
+    background-color: rgb(255, 196, 64);
+}
+
+.banner-status {
+    color: rgb(235, 240, 250);
+    font-size: 12px;
+    flex-shrink: 1;
+    white-space: normal;
+    -unity-font-style: bold;
+}
+
+.leave-button {
+    margin-left: 6px;
+    border-radius: 12px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* ---------- Leaderboard ---------- */
+.leaderboard {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 300px;
+    max-width: 46%;
+}
+
+.lb-body {
+    margin-top: 4px;
+}
+
+/* long lists scroll instead of covering the plaza */
+.lb-rows {
+    max-height: 300px;
+}
+
+.lb-row {
+    flex-direction: column;
+    padding: 3px 4px;
+    border-radius: 6px;
+    margin-bottom: 1px;
+}
+
+.lb-row--local {
+    background-color: rgba(255, 214, 102, 0.14);
+}
+
+.lb-row--offline {
+    opacity: 0.5;
+}
+
+.lb-rank {
+    width: 16px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 5px;
+    background-color: rgb(120, 128, 140);
+    margin-right: 6px;
+}
+
+.status-dot--online {
+    background-color: rgb(92, 214, 120);
+}
+
+.swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    margin-right: 8px;
+}
+
+.lb-row-main {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* lines up under the name, full width so nothing gets squeezed */
+.lb-row-details {
+    margin-left: 51px;
+}
+
+/* default label margins make every row twice as tall as it needs to be */
+.lb-row Label {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.lb-name {
+    -unity-font-style: bold;
+    font-size: 12px;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lb-name-row {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lb-champion {
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: rgb(40, 30, 10);
+    background-color: rgb(255, 214, 102);
+}
+
+.lb-legend--prize {
+    color: rgb(255, 214, 102);
+}
+
+.lb-status {
+    font-size: 10px;
+    color: rgb(160, 172, 196);
+}
+
+/* the number that decides the crown */
+.lb-points {
+    -unity-font-style: bold;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    -unity-text-align: middle-right;
+    color: rgb(255, 214, 102);
+}
+
+.lb-legend {
+    font-size: 10px;
+    color: rgb(255, 170, 90);
+    margin-bottom: 4px;
+    white-space: normal;
+}
+
+.lb-sim {
+    font-size: 10px;
+    color: rgb(255, 170, 90);
+}
+
+.lb-week-steps {
+    width: 64px;
+    flex-shrink: 0;
+    font-size: 10px;
+    -unity-text-align: middle-right;
+    color: rgb(200, 205, 215);
+}
+
+.team-total {
+    margin-top: 4px;
+    padding-top: 4px;
+    font-size: 11px;
+    white-space: normal;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.12);
+    -unity-font-style: bold;
+    color: rgb(140, 200, 255);
+}
+
+.lb-meta {
+    font-size: 10px;
+    color: rgb(140, 200, 255);
+}
+
+/* ---------- Team challenge ---------- */
+.challenge {
+    align-self: stretch;
+    margin-top: 6px;
+    background-color: rgba(18, 24, 38, 0.78);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.challenge-track {
+    height: 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.challenge-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 6px;
+    background-color: rgb(92, 214, 120);
+    transition-property: width;
+    transition-duration: 0.4s;
+}
+
+.challenge-label {
+    margin-top: 3px;
+    color: rgb(235, 240, 250);
+    font-size: 11px;
+    white-space: normal;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.challenge--complete .challenge-fill {
+    background-color: rgb(255, 214, 102);
+}
+
+.challenge--complete .challenge-label {
+    color: rgb(255, 214, 102);
+}
+
+/* ---------- Welcome ---------- */
+.welcome {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-card {
+    width: 480px;
+    background-color: rgba(24, 31, 48, 0.96);
+    border-radius: 16px;
+    padding: 24px;
+    border-top-width: 4px;
+    border-top-color: rgb(255, 214, 102);
+}
+
+.welcome-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.welcome-body {
+    margin: 12px 0;
+    color: rgb(220, 226, 240);
+    font-size: 15px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.welcome-close {
+    align-self: center;
+    width: 180px;
+}
+
+/* ---------- Feed ---------- */
+.feed {
+    align-self: stretch;
+    margin-top: 6px;
+}
+
+.toast {
+    background-color: rgba(18, 24, 38, 0.78);
+    color: rgb(235, 240, 250);
+    font-size: 11px;
+    white-space: normal;
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    border-left-width: 4px;
+    border-left-color: rgb(140, 200, 255);
+}
+
+.toast--join {
+    border-left-color: rgb(92, 214, 120);
+}
+
+.toast--leave {
+    border-left-color: rgb(150, 150, 150);
+}
+
+.toast--badge {
+    border-left-color: rgb(180, 120, 255);
+}
+
+.toast--goal {
+    border-left-color: rgb(255, 214, 102);
+    -unity-font-style: bold;
+}
+
+.toast--champion {
+    border-left-color: rgb(255, 214, 102);
+    background-color: rgba(90, 70, 20, 0.92);
+    -unity-font-style: bold;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 290px;
+    max-width: 60%;
+}
+
+.controls-summary {
+    flex-shrink: 1;
+    margin: 0;
+}
+
+/* extra help, hidden until the ? button is pressed */
+.help-more {
+    display: none;
+}
+
+.controls--help-open .help-more {
+    display: flex;
+}
+
+.sim-button {
+    margin: 6px 0 0 0;
+    height: 30px;
+    font-size: 12px;
+    border-radius: 8px;
+    background-color: rgb(230, 126, 34);
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    border-width: 0;
+}
+
+.sim-button:hover {
+    background-color: rgb(245, 146, 54);
+}
+
+/* ---------- Nameplates ---------- */
+.nameplate {
+    position: absolute;
+    translate: -50% -100%;
+    background-color: rgba(18, 24, 38, 0.8);
+    color: rgb(255, 255, 255);
+    font-size: 13px;
+    -unity-font-style: bold;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border-bottom-width: 3px;
+}
+
+.nameplate--local {
+    color: rgb(255, 214, 102);
+}
+
+.nameplate--champion {
+    background-color: rgba(120, 90, 20, 0.9);
+    border-top-width: 2px;
+    border-top-color: rgb(255, 214, 102);
+}
+
+/* ---------- Menu ---------- */
+.menu {
+    background-color: rgba(10, 14, 24, 0.72);
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-card {
+    width: 460px;
+    background-color: rgb(24, 31, 48);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.title {
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: rgb(170, 182, 205);
+    -unity-text-align: middle-center;
+    margin-bottom: 18px;
+}
+
+.field {
+    margin-bottom: 8px;
+}
+
+.field > Label {
+    color: rgb(220, 226, 240);
+    min-width: 140px;
+}
+
+.menu-tabs {
+    flex-direction: row;
+    margin-bottom: 14px;
+    padding: 4px;
+    border-radius: 10px;
+    background-color: rgb(16, 21, 34);
+}
+
+.menu-tab {
+    flex-grow: 1;
+    height: 34px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(150, 162, 186);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.menu-tab:hover {
+    color: rgb(220, 226, 240);
+}
+
+.menu-tab--active {
+    background-color: rgb(46, 58, 86);
+    color: rgb(255, 255, 255);
+}
+
+.menu-button--secondary {
+    flex-grow: 0;
+    width: 120px;
+    margin-left: 8px;
+}
+
+.button-row {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.menu-button {
+    flex-grow: 1;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+.menu-button--primary {
+    background-color: rgb(66, 135, 245);
+    color: rgb(255, 255, 255);
+    border-width: 0;
+}
+
+.menu-message {
+    margin-top: 12px;
+    color: rgb(170, 182, 205);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.menu-message.error {
+    color: rgb(255, 110, 100);
+}
+
+.menu-hint {
+    margin-top: 12px;
+    -unity-text-align: middle-center;
+}

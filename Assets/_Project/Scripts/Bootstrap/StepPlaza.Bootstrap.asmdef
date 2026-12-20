@@ -1,0 +1,20 @@
+{
+    "name": "StepPlaza.Bootstrap",
+    "rootNamespace": "StepPlaza.Bootstrap",
+    "references": [
+        "StepPlaza.Core",
+        "StepPlaza.Networking",
+        "StepPlaza.Persistence",
+        "StepPlaza.Presentation",
+        "Unity.Netcode.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

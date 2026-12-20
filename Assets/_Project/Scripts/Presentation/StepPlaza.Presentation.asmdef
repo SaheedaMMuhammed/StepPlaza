@@ -1,0 +1,20 @@
+{
+    "name": "StepPlaza.Presentation",
+    "rootNamespace": "StepPlaza.Presentation",
+    "references": [
+        "StepPlaza.Core",
+        "StepPlaza.Networking",
+        "Unity.InputSystem",
+        "Unity.Netcode.Runtime",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

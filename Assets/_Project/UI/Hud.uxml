@@ -1,0 +1,86 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="nameplates" class="nameplates" picking-mode="Ignore" />
+
+        <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+            <!-- left column: status, team goal, then the toasts, stacked so they can never overlap -->
+            <ui:VisualElement name="top-left" class="top-left" picking-mode="Ignore">
+                <ui:VisualElement name="banner" class="banner">
+                    <ui:VisualElement class="banner-dot" />
+                    <ui:Label name="banner-status" class="banner-status" />
+                    <ui:Button name="copy-button" text="Copy" class="leave-button copy-button" />
+                    <ui:Button name="leave-button" text="Leave" class="leave-button" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="challenge" class="challenge">
+                    <ui:VisualElement class="challenge-track">
+                        <ui:VisualElement name="challenge-fill" class="challenge-fill" />
+                    </ui:VisualElement>
+                    <ui:Label name="challenge-label" class="challenge-label" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="feed" class="feed" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="leaderboard" class="panel leaderboard">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label text="LEADERBOARD · THIS WEEK" class="panel-title" />
+                    <ui:Button name="lb-toggle" text="Hide" class="mini-button" />
+                </ui:VisualElement>
+                <ui:VisualElement name="lb-body" class="lb-body">
+                    <ui:Label name="lb-rules" text="Points: 1 per step, coins and team levels give more. Most points by Sunday night wins the crown." class="lb-legend lb-legend--prize" />
+                    <ui:Label name="online-count" class="panel-sub" />
+                    <ui:ScrollView name="leaderboard-rows" class="lb-rows" horizontal-scroller-visibility="Hidden" />
+                    <ui:Label name="team-total" class="team-total" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="controls" class="panel controls">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label text="WASD / arrows: walk · Space: +1 step" class="hint controls-summary" />
+                    <ui:Button name="help-toggle" text="?" class="mini-button" />
+                </ui:VisualElement>
+                <ui:Button name="sim-step-button" text="+1 SIMULATED STEP  [Space]" class="sim-button" />
+                <ui:VisualElement name="help-more" class="help-more">
+                    <ui:Label text="Steps are counted from in-game movement (0.7 m = 1 step)." class="hint" />
+                    <ui:Label name="coin-hint" text="Walk over gold coins for bonus points." class="hint" />
+                    <ui:Label text="Step button: adds 1 simulated step (test data), shown separately on the leaderboard." class="hint hint--sim" />
+                    <ui:Label text="No phone sensor is used: all steps in this demo are simulated." class="hint hint--sim" />
+                    <ui:Label name="time-skip-hint" text="F9: skip to the next day (demo time skip, to show the daily / weekly awards)" class="hint hint--sim" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="welcome" class="welcome">
+            <ui:VisualElement class="welcome-card">
+                <ui:Label name="welcome-title" class="welcome-title" />
+                <ui:Label name="welcome-body" class="welcome-body" />
+                <ui:Button name="welcome-close" text="Let's walk!" class="menu-button menu-button--primary welcome-close" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="menu" class="menu">
+            <ui:VisualElement class="menu-card">
+                <ui:Label text="STEP PLAZA" class="title" />
+                <ui:Label text="Walk together. Every step counts." class="subtitle" />
+                <ui:VisualElement class="menu-tabs">
+                    <ui:Button name="join-tab" text="Join a room" class="menu-tab menu-tab--active" />
+                    <ui:Button name="host-tab" text="Host a room" class="menu-tab" />
+                </ui:VisualElement>
+                <ui:TextField name="name-field" label="Your name" max-length="16" class="field" />
+                <ui:TextField name="room-field" label="Room name" max-length="24" class="field" />
+                <ui:TextField name="password-field" label="Password" max-length="32" password="true" class="field" />
+                <ui:VisualElement name="join-actions" class="button-row">
+                    <ui:Button name="join-button" text="Join room" class="menu-button menu-button--primary" />
+                </ui:VisualElement>
+                <ui:VisualElement name="host-actions" class="button-row">
+                    <ui:Button name="host-button" text="Create room" class="menu-button menu-button--primary" />
+                    <ui:Button name="server-button" text="Server only" class="menu-button menu-button--secondary" />
+                </ui:VisualElement>
+                <ui:Label name="menu-message" class="menu-message" />
+                <ui:Label name="menu-hint" class="hint menu-hint" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

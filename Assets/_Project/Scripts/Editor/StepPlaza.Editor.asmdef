@@ -1,0 +1,27 @@
+{
+    "name": "StepPlaza.Editor",
+    "rootNamespace": "StepPlaza.EditorTools",
+    "references": [
+        "StepPlaza.Core",
+        "StepPlaza.Networking",
+        "StepPlaza.Presentation",
+        "StepPlaza.Bootstrap",
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
