@@ -376,7 +376,8 @@ namespace StepPlaza.Networking
         {
             if (PlayerNameRules.TryNormalize(rawName, out var displayName)
                 && _roster.TryGet(PlayerNameRules.ToPlayerId(displayName), out var profile)
-                && profile.LastPosition is { } last)
+                && profile.LastPosition is { } last
+                && IsClearOfFountain(last))
             {
                 return last;
             }
@@ -396,6 +397,14 @@ namespace StepPlaza.Networking
             }
 
             return candidate;
+        }
+
+        // The fountain fills the middle of the plaza. A saved spot inside it or against its rim
+        // could trap the player on rejoin, so they start on the spawn ring instead.
+        private bool IsClearOfFountain(Vector3 point)
+        {
+            var flat = new Vector2(point.x, point.z);
+            return flat.sqrMagnitude >= _config.SpawnInnerRadius * _config.SpawnInnerRadius;
         }
 
         private bool IsClearOfOnlinePlayers(Vector3 point)

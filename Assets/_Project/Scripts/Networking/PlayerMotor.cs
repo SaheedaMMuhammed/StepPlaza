@@ -16,10 +16,13 @@ namespace StepPlaza.Networking
 
         private IPlayerInput _input;
         private float _verticalSpeed;
+        private bool _colliderSynced;
 
         public void Bind(IPlayerInput input) => _input = input;
 
         public void Unbind() => _input = null;
+
+        public override void OnNetworkSpawn() => _colliderSynced = false;
 
         public override void OnNetworkDespawn() => Unbind();
 
@@ -28,6 +31,16 @@ namespace StepPlaza.Networking
             if (!IsSpawned || !IsOwner || _input == null)
             {
                 return;
+            }
+
+            if (!_colliderSynced)
+            {
+                // The avatar is created at the plaza centre and Netcode then moves it to the spawn
+                // point. Move() starts from the controller's collider, which only follows the transform
+                // on the next physics sync, so without this the first Move() can pull the player back
+                // to the centre, inside the fountain.
+                Physics.SyncTransforms();
+                _colliderSynced = true;
             }
 
             var move = Vector2.ClampMagnitude(_input.Move, 1f);
